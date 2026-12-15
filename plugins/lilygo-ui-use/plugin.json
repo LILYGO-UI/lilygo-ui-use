@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lilygo-ui-use",
-  "version": "0.3.1",
+  "version": "0.1.0",
   "description": "通过本机客户端操作已配对的 LILYGO UI 设备，查看屏幕、使用应用和传输文件。",
   "author": { "name": "LILYGO" },
   "keywords": ["lilygo", "desktop", "device", "automation"],

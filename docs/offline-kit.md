@@ -40,11 +40,11 @@ sudo apt install --reinstall \
   ./apt/pool/main/l/lilygo-ui-launcher/*_"$arch".deb
 ```
 
-要验证相册导入，请使用控制服务 0.3.1、Launcher 0.1.6 和以带控制接口的 AppKit 重编的 Gallery、Files。应用静态链接 SDK，即使版本号相同也需要重新安装对应构建。确认两项都在已验签的清单内后，再执行 `sudo apt install --reinstall ./apt/pool/main/l/lilygo-ui-gallery/*_"$arch".deb ./apt/pool/main/l/lilygo-ui-files/*_"$arch".deb`。不要安装未通过校验的额外文件。
+要验证相册导入，请使用控制服务 0.1.0、Launcher 0.1.6 和以带控制接口的 AppKit 重编的 Gallery、Files。应用静态链接 SDK，即使版本号相同也需要重新安装对应构建。确认两项都在已验签的清单内后，再执行 `sudo apt install --reinstall ./apt/pool/main/l/lilygo-ui-gallery/*_"$arch".deb ./apt/pool/main/l/lilygo-ui-files/*_"$arch".deb`。不要安装未通过校验的额外文件。
 
 在板上运行 `systemctl is-active lilygo-use.service`，应输出 `active`。若未启动，用 `systemctl status lilygo-use.service --no-pager` 检查服务。确认桌面顶部下滑后能看到 **Device control**。包名是 `lilygo-ui-use`，服务名仍为 `lilygo-use.service`。
 
-升级到 0.3.0 时请同步更新 Launcher。若保留了自定义的旧配置，需把 `/etc/lilygo-use/control.json` 迁移到 `blocked_apps` 格式后重启服务。`{"blocked_apps":[]}` 放行全部系统应用，原来的 `apps` 是允许项，不能直接复制为禁用项。配套应用只是示例，其他应用使用同一 AppKit 控制接口。
+升级控制服务时请同步更新 Launcher。若保留了自定义的旧配置，需把 `/etc/lilygo-use/control.json` 迁移到 `blocked_apps` 格式后重启服务。`{"blocked_apps":[]}` 放行全部系统应用，原来的 `apps` 是允许项，不能直接复制为禁用项。配套应用只是示例，其他应用使用同一 AppKit 控制接口。
 
 ## 开发电脑
 

@@ -66,7 +66,7 @@ function run(args, signal) {
 }
 
 export function createServer(invoke = run) {
-  const server = new McpServer({ name: 'lilygo-ui-use', version: '0.3.1' });
+  const server = new McpServer({ name: 'lilygo-ui-use', version: '0.1.0' });
   const leases = new Set();
   let closed = false;
   const release = id => invoke(['disconnect', id]).catch(() => {});

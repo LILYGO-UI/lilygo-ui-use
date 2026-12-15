@@ -67,7 +67,7 @@ python3 -c 'import sys, ssl; print(sys.version.split()[0], ssl.OPENSSL_VERSION, 
 
 ## 查看全部应用
 
-从 0.3.0 起，板端默认放行所有有效的系统应用。`connect` 会返回 `app_policy: "denylist"`、应用 ID 列表 `apps` 及带名称、ID 和 `launchable` 标记的 `app_catalog`。连接后可用 `./lilygo-ui-use apps S`（MCP：`ui_list_apps`）刷新，不用重新配对，也不用传 `frame_id`。`S` 换成连接返回的 `session`。
+板端默认放行所有有效的系统应用。`connect` 会返回 `app_policy: "denylist"`、应用 ID 列表 `apps` 及带名称、ID 和 `launchable` 标记的 `app_catalog`。连接后可用 `./lilygo-ui-use apps S`（MCP：`ui_list_apps`）刷新，不用重新配对，也不用传 `frame_id`。`S` 换成连接返回的 `session`。
 
 板端 `/etc/lilygo-use/control.json` 的默认内容为 `{"blocked_apps":[]}`。例如，改成 `{"blocked_apps":["cc.lilygo.ui.Terminal"]}` 并在板上执行 `sudo systemctl restart lilygo-use.service`，即可禁止远程打开和观察终端。升级时若保留了旧版自定义 `apps` / `legacy_apps`，先把它迁移为明确的 `blocked_apps` 配置；旧格式不会自动放宽权限。
 
@@ -125,7 +125,7 @@ cmp ./sample.txt ./received.txt
 
 ### 在 Gallery 打开上传的图片
 
-使用板端 `lilygo-ui-use` 0.3.1、Launcher 0.1.6 和带控制接口的 Gallery。在已解锁桌面运行 `./lilygo-ui-use apps S`，确认 `capabilities` 含 `pictures_upload`。`/Pictures/` 是当前登录用户的相册上传入口，并非根目录下的真实目录，不支持下载。普通服务目录的图片不会自动进入 Gallery。
+使用板端 `lilygo-ui-use` 0.1.0、Launcher 0.1.6 和带控制接口的 Gallery。在已解锁桌面运行 `./lilygo-ui-use apps S`，确认 `capabilities` 含 `pictures_upload`。`/Pictures/` 是当前登录用户的相册上传入口，并非根目录下的真实目录，不支持下载。普通服务目录的图片不会自动进入 Gallery。
 
 ```sh
 ./lilygo-ui-use upload S ./LilyGo_logo.png /Pictures/LilyGo_logo.png

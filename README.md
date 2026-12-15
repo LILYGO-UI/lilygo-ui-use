@@ -12,7 +12,7 @@
 
 ## 选择设备
 
-用电脑上的命令行（CLI）或桌面 Agent 操作 LILYGO UI 真机：查看当前画面和控件、打开应用、点击、滑动、输入文字、传输文件，最后返回桌面并释放设备。**0.3.0 起默认放行所有有效的系统应用**，从 Launcher 的安装清单发现应用，无需逐个登记。授权范围与应用是否已编入控制接口是两件事，见[应用目录与黑名单](#应用目录与黑名单)。
+用电脑上的命令行（CLI）或桌面 Agent 操作 LILYGO UI 真机：查看当前画面和控件、打开应用、点击、滑动、输入文字、传输文件，最后返回桌面并释放设备。**板端默认放行所有有效的系统应用**，从 Launcher 的安装清单发现应用，无需逐个登记。授权范围与应用是否已编入控制接口是两件事，见[应用目录与黑名单](#应用目录与黑名单)。
 
 | 手上的设备 | 从哪里开始 | 连接时用什么名字 |
 | --- | --- | --- |
@@ -175,7 +175,7 @@ cmp ./sample.txt ./received.txt
 
 ### 上传到 Gallery
 
-在已登录、解锁的桌面上，控制服务 0.3.1 和配套 Launcher 0.1.6 会在 `connect` 或 `apps` 的 `capabilities` 返回 `pictures_upload`。如果连接时在应用内，先确认允许离开该应用，回桌面并观察，再用 `apps` 刷新。不要猜登录名，也不要让服务直接访问 `/home`。
+在已登录、解锁的桌面上，控制服务 0.1.0 和配套 Launcher 0.1.6 会在 `connect` 或 `apps` 的 `capabilities` 返回 `pictures_upload`。如果连接时在应用内，先确认允许离开该应用，回桌面并观察，再用 `apps` 刷新。不要猜登录名，也不要让服务直接访问 `/home`。
 
 ```sh
 "$UI" upload S ./LilyGo_logo.png /Pictures/LilyGo_logo.png
@@ -278,11 +278,11 @@ tests/support/              Python 测试替身，不参与板端安装包
 
 ### 安装到开发板
 
-个人板使用本地候选包时，先核对来源、架构和版本。以下以控制服务 0.3.1、Launcher 0.1.6 和使用带控制接口的 AppKit 重编的 Files、Gallery 为例，在板上的 `dist/0.3.1/` 目录中执行。更新 Launcher 会重启图形界面；若板上已有定制配置，先按[升级说明](#应用目录与黑名单)检查。
+个人板使用本地候选包时，先核对来源、架构和版本。以下以控制服务 0.1.0、Launcher 0.1.6 和使用带控制接口的 AppKit 重编的 Files、Gallery 为例，在板上的 `dist/` 目录中执行。更新 Launcher 会重启图形界面；若板上已有定制配置，先按[升级说明](#应用目录与黑名单)检查。
 
 ```sh
 arch=$(dpkg --print-architecture)
-sudo apt install --reinstall ./lilygo-ui-use_0.3.1_"$arch".deb \
+sudo apt install --reinstall ./lilygo-ui-use_0.1.0_"$arch".deb \
   ./board-apps/"$arch"/lilygo-ui-launcher_*_"$arch".deb \
   ./board-apps/"$arch"/lilygo-ui-files_*_"$arch".deb \
   ./board-apps/"$arch"/lilygo-ui-gallery_*_"$arch".deb
