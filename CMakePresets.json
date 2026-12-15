@@ -1,0 +1,69 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "/usr"
+      }
+    },
+    {
+      "name": "host-simulator",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/host-simulator",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "cm0-cross",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/cm0-cross",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/../cm0-appkit/cmake/cm0-bsp-toolchain.cmake",
+        "CMAKE_BUILD_TYPE": "Release",
+        "LILYGO_UI_USE_ARCH": "arm64"
+      }
+    },
+    {
+      "name": "k230-debian",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/k230-debian",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/../cm0-appkit/cmake/k230-debian-toolchain.cmake",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_LIBDIR": "lib",
+        "LILYGO_UI_PLATFORM": "k230",
+        "LILYGO_UI_TARGET_OS": "debian",
+        "LILYGO_UI_USE_ARCH": "riscv64"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "host-simulator",
+      "configurePreset": "host-simulator"
+    },
+    {
+      "name": "cm0-cross",
+      "configurePreset": "cm0-cross"
+    },
+    {
+      "name": "k230-debian",
+      "configurePreset": "k230-debian"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "host-simulator",
+      "configurePreset": "host-simulator"
+    }
+  ]
+}

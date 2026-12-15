@@ -1,0 +1,22 @@
+[Unit]
+Description=LILYGO UI device control
+Requires=lilygo-use-management.socket
+After=lilygo-use-management.socket
+[Service]
+Type=simple
+User=lilygo-use
+Group=lilygo-use
+Sockets=lilygo-use-management.socket
+StateDirectory=lilygo-use
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/lilygo-use-service serve
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+[Install]
+WantedBy=multi-user.target

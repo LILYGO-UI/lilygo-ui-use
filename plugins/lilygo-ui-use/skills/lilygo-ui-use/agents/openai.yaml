@@ -1,0 +1,4 @@
+interface:
+  display_name: "LILYGO UI Use"
+  short_description: "连接已配对的 LILYGO UI 设备，查看屏幕、操作应用和传输文件"
+  default_prompt: "用 $lilygo-ui-use 列出已配对的设备，让我选择一台查看当前屏幕。"

@@ -1,0 +1,18 @@
+[Unit]
+Description=LILYGO UI local control broker
+After=lilygo-ui-launcher.service
+Requires=lilygo-ui-launcher.service
+[Service]
+Type=simple
+User=lilygo-use
+Group=lilygo-use
+RuntimeDirectory=lilygo-use
+ExecStart=/usr/bin/lilygo-use-service serve
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/lilygo-use
+[Install]
+WantedBy=multi-user.target

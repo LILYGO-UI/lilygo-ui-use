@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lilygo-ui-use",
+  "version": "0.3.1",
+  "description": "通过本机客户端操作已配对的 LILYGO UI 设备，查看屏幕、使用应用和传输文件。",
+  "author": { "name": "LILYGO" },
+  "keywords": ["lilygo", "desktop", "device", "automation"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LILYGO UI Use",
+        "developerName": "LILYGO",
+        "shortDescription": "查看和操作已配对的 LILYGO UI 真机",
+        "longDescription": "通过局域网连接你的 LILYGO UI 设备。读取屏幕和控件，打开应用、点击、滑动、输入文字、传输文件，并用新画面确认结果。需安装桌面客户端；首次配对由你在设备上批准。",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "brandColor": "#ED721D",
+        "composerIcon": "./assets/lilygo.png",
+        "logo": "./assets/lilygo.png",
+        "defaultPrompt": [
+          "列出这台电脑已配对的 LILYGO UI 设备，不要连接。",
+          "帮我查看 LILYGO UI 设备的当前屏幕，不要操作界面。",
+          "在 LILYGO UI 上打开系统信息，截图后回到桌面。"
+        ]
+      }
+    }
+  }
+}

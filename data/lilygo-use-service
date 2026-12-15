@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/lib/lilygo-ui-use/lilygo-use-service "$@"

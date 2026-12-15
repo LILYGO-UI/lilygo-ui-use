@@ -1,0 +1,12 @@
+{
+  "name": "lilygo",
+  "interface": { "displayName": "LILYGO" },
+  "plugins": [
+    {
+      "name": "lilygo-ui-use",
+      "source": { "source": "local", "path": "./plugins/lilygo-ui-use" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Developer Tools"
+    }
+  ]
+}

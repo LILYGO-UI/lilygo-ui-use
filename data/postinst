@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+[ "${1:-}" = configure ] || exit 0
+
+if ! getent passwd lilygo-use >/dev/null; then
+    adduser --system --group --home /var/lib/lilygo-use --no-create-home --shell /usr/sbin/nologin lilygo-use
+fi
+
+# Remove only the generated files and stale socket from pre-0.3 installations.
+if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 0.3.0; then
+    if [ -d /run/systemd/system ]; then
+        systemctl stop lilygo-use-lab.socket || true
+    fi
+    rm -f /etc/lilygo-use/lab-user /etc/systemd/system/lilygo-use-lab.socket.d/50-enrolled.conf \
+        /etc/systemd/system/sockets.target.wants/lilygo-use-lab.socket
+fi
+
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl enable lilygo-use-management.socket lilygo-use.service
+    systemctl stop lilygo-use.service || true
+    systemctl restart lilygo-use-management.socket
+    if systemctl cat lilygo-ui-launcher.service >/dev/null 2>&1; then
+        systemctl start lilygo-use.service || true
+    fi
+fi

@@ -1,0 +1,15 @@
+schema_version = 1
+
+[project]
+kind = "runtime"
+package = "lilygo-ui-use"
+version = "0.1.0"
+
+[build]
+host_preset = "host-simulator"
+cross_preset = "cm0-cross"
+package_dir = "dist"
+
+[build.cross_presets]
+arm64 = "cm0-cross"
+riscv64 = "k230-debian"

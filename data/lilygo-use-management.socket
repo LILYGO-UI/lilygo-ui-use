@@ -1,0 +1,10 @@
+[Unit]
+Description=LILYGO UI local pairing controls
+[Socket]
+ListenStream=/run/lilygo-use-management.sock
+SocketMode=0600
+FileDescriptorName=management
+Service=lilygo-use.service
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

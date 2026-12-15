@@ -1,0 +1,23 @@
+# Local builds and dependencies
+/build/
+/.lpm/
+/dist/
+/mcp/node_modules/
+/.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Screenshots, verification receipts and local pairing state
+/evidence/
+**/lilygo-use/frames/
+**/lilygo-use/devices/
+device-id
+device.key
+certificate.pem
+computers.json
+.env
+.env.*
+!.env.example
